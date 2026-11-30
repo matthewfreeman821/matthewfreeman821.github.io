@@ -12,9 +12,10 @@ type Project = {
   image?: string;
   imageAlt?: string;
   url: string;
+  demo?: string;
   note?: string;
   evidence?: { label: string; path: string }[];
-  icon: 'workflow' | 'books' | 'board';
+  icon: 'workflow' | 'books' | 'board' | 'systems' | 'terminal';
 };
 
 const projects: Project[] = [
@@ -45,6 +46,42 @@ const projects: Project[] = [
     tags: ['Python', 'SQLite', 'JavaScript', 'In development'],
     url: 'https://github.com/matthewfreeman821/authors-board',
     note: 'Public overview available. Source and product screenshots are being prepared for release.', icon: 'board'
+  },
+  {
+    number: '04', name: 'Grainfall', category: 'Real-time Systems · WebGPU',
+    description: 'A deterministic falling-sand sandbox with inspectable state agreement.',
+    details: 'TypeScript and React with CPU/WebGPU simulation, a WebSocket relay, and hash-checked lockstep rooms. The free hosted demo runs solo; multiplayer requires a locally run relay.',
+    evidence: [{label: 'Architecture & setup', path: 'README.md'}],
+    tags: ['TypeScript', 'WebGPU', 'WebSockets', 'Determinism'],
+    url: 'https://github.com/matthewfreeman821/grainfall',
+    demo: 'https://matthewfreeman821.github.io/grainfall/', icon: 'systems'
+  },
+  {
+    number: '05', name: 'Quorum Lab', category: 'Distributed Systems · Consensus',
+    description: 'Break the network. Watch a five-node cluster find agreement again.',
+    details: 'A seeded Raft simulator with elections, replicated logs, crashes, partitions, and recovery. Guided scenarios explain majority commit and uncommitted suffix replacement. An educational model, not a production consensus library.',
+    evidence: [{label: 'Model & limitations', path: 'README.md'}],
+    tags: ['TypeScript', 'React', 'Raft', 'Fault Injection'],
+    url: 'https://github.com/matthewfreeman821/quorum-lab',
+    demo: 'https://matthewfreeman821.github.io/quorum-lab/', icon: 'systems'
+  },
+  {
+    number: '06', name: 'Agent Flight Recorder', category: 'Observability · Local-first',
+    description: 'Follow an agent workflow from its first operation to its final result.',
+    details: 'A React trace dashboard, loopback SQLite collector, and TypeScript SDK. Nested spans, ordered snapshots, and visual replay expose recorded failures without re-executing tools. Payload capture is opt-in; redaction is best-effort.',
+    evidence: [{label: 'Collector & SDK tests', path: 'test/collector.test.ts'}, {label: 'Privacy & setup', path: 'README.md'}],
+    tags: ['TypeScript', 'React', 'SQLite', 'Observability'],
+    url: 'https://github.com/matthewfreeman821/agent-flight-recorder',
+    demo: 'https://matthewfreeman821.github.io/agent-flight-recorder/', icon: 'terminal'
+  },
+  {
+    number: '07', name: 'DurableLab', category: 'Workflow Systems · Recovery',
+    description: 'Work survives. Workers do not have to.',
+    details: 'A local Node.js/SQLite engine with fenced leases, idempotent acknowledgments, durable timers, and bounded retries. The browser simulator shares its transition logic. Real workers run locally; at-least-once attempts do not imply exactly-once external effects.',
+    evidence: [{label: 'Persistence & recovery tests', path: 'test/store.test.ts'}, {label: 'Guarantees & boundaries', path: 'README.md'}],
+    tags: ['Node.js', 'SQLite', 'Durability', 'Idempotency'],
+    url: 'https://github.com/matthewfreeman821/durable-lab',
+    demo: 'https://matthewfreeman821.github.io/durable-lab/', icon: 'workflow'
   }
 ];
 
@@ -66,6 +103,8 @@ const aiSteps = [
 function IconFor({ name }: { name: Project['icon'] }) {
   if (name === 'books') return <BookOpen size={33} strokeWidth={1.4} />;
   if (name === 'board') return <GitBranch size={33} strokeWidth={1.4} />;
+  if (name === 'systems') return <Boxes size={33} strokeWidth={1.4} />;
+  if (name === 'terminal') return <Terminal size={33} strokeWidth={1.4} />;
   return <Workflow size={33} strokeWidth={1.4} />;
 }
 
@@ -134,10 +173,10 @@ export default function App() {
       <section id="work" className="work-section section-space"><div className="shell"><div className="section-heading"><span className="section-index">02 / OPEN-SOURCE WORK</span><h2>Products with <em>constraints.</em></h2><p className="section-intro">Independent software projects built to explore ownership, reliability, local-first data, and pragmatic design.</p></div><div className="project-grid">
         {projects.map((project, index) => <article className={`project-card project-${index + 1}`} key={project.number}>
           <div className="project-image">
-            {project.image ? <img src={project.image} alt={project.imageAlt} loading="lazy"/> : <div className="project-abstract"><div className="abstract-connector"/><IconFor name={project.icon}/><span>PROJECT IN DEVELOPMENT</span></div>}
+            {project.image ? <img src={project.image} alt={project.imageAlt} loading="lazy"/> : <div className="project-abstract"><div className="abstract-connector"/><IconFor name={project.icon}/><span>{project.demo ? 'LIVE INTERACTIVE LAB' : 'PROJECT IN DEVELOPMENT'}</span></div>}
             <span className="project-number">PROJECT / {project.number}</span>
           </div>
-          <div className="project-body"><div className="project-category">{project.category}</div><div className="project-title-row"><h3>{project.name}</h3><a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Explore ${project.name} on GitHub`} className="circle-link"><ArrowUpRight size={23}/></a></div><p className="project-description">{project.description}</p><p className="project-details">{project.details}</p><div className="project-evidence">{project.evidence?.map(link => <a key={link.path} href={`${project.url}/blob/main/${link.path}`} target="_blank" rel="noopener noreferrer">{link.label}</a>)}</div><div className="tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>{project.note && <p className="project-note">{project.note}</p>}</div>
+          <div className="project-body"><div className="project-category">{project.category}</div><div className="project-title-row"><h3>{project.name}</h3><a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Explore ${project.name} on GitHub`} className="circle-link"><ArrowUpRight size={23}/></a></div><p className="project-description">{project.description}</p><p className="project-details">{project.details}</p>{project.demo && <a className="text-button" href={project.demo} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.name} live demo`}>Open live demo <ExternalLink size={16}/></a>}<div className="project-evidence">{project.evidence?.map(link => <a key={link.path} href={`${project.url}/blob/main/${link.path}`} target="_blank" rel="noopener noreferrer">{link.label}</a>)}</div><div className="tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>{project.note && <p className="project-note">{project.note}</p>}</div>
         </article>)}
       </div></div></section>
 
