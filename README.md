@@ -31,7 +31,8 @@ No AI service, GitHub authentication, external API execution, browser storage, o
 - BenchFlow and Shelf Sense descriptions are grounded in their public architecture, implementation, and test files; links appear on each project card.
 - Author’s Board remains in development.
 - Grainfall, Quorum Lab, Agent Flight Recorder, and DurableLab include live demo and source/evidence links. Their cards distinguish browser simulation from real local backends, and state multiplayer, redaction, and delivery-guarantee limits.
-- These four demos use free static hosting. Optional relays, collectors, and workflow workers run locally; no paid AI API or hosted database is required.
+- QuietIndex adds private document search with FTS5/BM25, opt-in local embeddings, hybrid ranking, and source-line citations. Its hosted demo uses fictional samples; real imports require the trusted local server. The source includes a real-model offline verification script.
+- These five demos use free static hosting. Optional relays, collectors, workflow workers, and document indexes run locally; no paid AI API or hosted database is required.
 - Project screenshots show fictional data and load from the existing public repositories. Fonts and those images require network access; review interactions run locally.
 
 ## Verification and release

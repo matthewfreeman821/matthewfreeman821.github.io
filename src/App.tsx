@@ -82,6 +82,15 @@ const projects: Project[] = [
     tags: ['Node.js', 'SQLite', 'Durability', 'Idempotency'],
     url: 'https://github.com/matthewfreeman821/durable-lab',
     demo: 'https://matthewfreeman821.github.io/durable-lab/', icon: 'workflow'
+  },
+  {
+    number: '08', name: 'QuietIndex', category: 'Local-first · Private Search',
+    description: 'Find the passage. Follow the source. Keep your documents on your machine.',
+    details: 'React and Node.js with SQLite FTS5/BM25, optional local MiniLM embeddings, hybrid rank fusion, and exact source-line citations. Model downloads require consent. The hosted demo uses fictional samples; the unencrypted local database is for a trusted single machine.',
+    evidence: [{label: 'Search & persistence tests', path: 'test/store.test.ts'}, {label: 'Actual offline model check', path: 'test/model-smoke.ts'}],
+    tags: ['TypeScript', 'SQLite FTS5', 'Local Embeddings', 'Privacy'],
+    url: 'https://github.com/matthewfreeman821/quiet-index',
+    demo: 'https://matthewfreeman821.github.io/quiet-index/', icon: 'books'
   }
 ];
 
