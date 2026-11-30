@@ -32,7 +32,8 @@ No AI service, GitHub authentication, external API execution, browser storage, o
 - Author’s Board remains in development.
 - Grainfall, Quorum Lab, Agent Flight Recorder, and DurableLab include live demo and source/evidence links. Their cards distinguish browser simulation from real local backends, and state multiplayer, redaction, and delivery-guarantee limits.
 - QuietIndex adds private document search with FTS5/BM25, opt-in local embeddings, hybrid ranking, and source-line citations. Its hosted demo uses fictional samples; real imports require the trusted local server. The source includes a real-model offline verification script.
-- These five demos use free static hosting. Optional relays, collectors, workflow workers, and document indexes run locally; no paid AI API or hosted database is required.
+- DispatchRoom is the featured build below the hero. Its numbers (30/30 vs. 29/30 served, 381 vs. 687 driving minutes, identical TypeScript/Java plans on four shared scenarios) come from the repository's fictional starter scenario and cross-language fixture test. The route graphic is an illustrative schematic, not a screenshot. Its hosted demo calculates in the browser; the Spring Boot/PostgreSQL backend runs locally.
+- These six demos use free static hosting. Optional relays, collectors, workflow workers, document indexes, and the planning backend run locally; no paid AI API or hosted database is required.
 - Project screenshots show fictional data and load from the existing public repositories. Fonts and those images require network access; review interactions run locally.
 
 ## Verification and release

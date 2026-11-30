@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import ReviewOps from './features/review-ops/ReviewOps';
+import DispatchRoomFlagship from './features/dispatch-room/DispatchRoomFlagship';
 import { ArrowDownRight, ArrowRight, ArrowUpRight, BookOpen, Boxes, Braces, Check, Code2, ExternalLink, GitBranch, Github, Layers3, Menu, ShieldCheck, Terminal, Workflow, X } from 'lucide-react';
 
 type Project = {
@@ -140,6 +141,7 @@ export default function App() {
       <a className="brand" href="#home" aria-label="Matthew Freeman, back to top"><span className="brand-mark">MF<span>.</span></span><span className="brand-label">ENGINEERING / 2026</span></a>
       <button className="menu-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={23}/> : <Menu size={23}/>}</button>
       <nav className={menuOpen ? 'nav open' : 'nav'} aria-label="Primary navigation">
+        <a href="#flagship" onClick={() => setMenuOpen(false)}>Flagship</a>
         <a href="#about" onClick={() => setMenuOpen(false)}>Background</a>
         <a href="#work" onClick={() => setMenuOpen(false)}>Selected work</a>
         <a href="#process" onClick={() => setMenuOpen(false)}>AI operations</a>
@@ -169,6 +171,8 @@ export default function App() {
           <div className="visual-bottom"><span>DESIGN → IMPLEMENT → VERIFY</span><span>SYS.01</span></div>
         </div>
       </section>
+
+      <DispatchRoomFlagship />
 
       <section id="about" className="about shell section-space">
         <div className="section-heading"><span className="section-index">01 / ENGINEERING APPROACH</span><h2>Build with <em>clear intent.</em></h2></div>
